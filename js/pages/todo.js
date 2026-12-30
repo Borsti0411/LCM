@@ -3,7 +3,7 @@
 import { byId, emptyState, esc, joinParts } from '../core/dom.js';
 import { t, valueText } from '../core/i18n.js';
 import { changeErrorText, findItem, store, updateItems } from '../core/store.js';
-import { byInventoryNumber, isOwned, itemName } from '../data/items.js';
+import { byInventoryNumber, isOwned, itemName, needsKeyLabels } from '../data/items.js';
 import { lpu, lpuProposals, proposeLpuChange } from '../data/lpu.js';
 import { onAction } from '../ui/actions.js';
 import { changeItem } from '../ui/change.js';
@@ -18,8 +18,7 @@ const STEPS = [
   { field: 'picked', label: t('step_pick') },
   { field: 'inspected', label: t('step_inspect') },
   { field: 'lockLabelled', label: t('step_label_lock') },
-  // Without keys there is nothing to label
-  { field: 'keysLabelled', label: t('step_label_keys'), isOpen: (lock) => !lock.keysLabelled && lock.keyCount !== 0 },
+  { field: 'keysLabelled', label: t('step_label_keys'), isOpen: needsKeyLabels },
   { field: 'photosTaken', label: t('step_take_photos') },
   { field: 'videoRecorded', label: t('step_record_video') },
 ];

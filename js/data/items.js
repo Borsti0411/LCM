@@ -49,6 +49,9 @@ export function beltText(belt) {
 /** Number of keys, null if nothing was entered. */
 export const keyCount = (lock) => (typeof lock.keyCount === 'number' ? lock.keyCount : null);
 
+/** Without keys, or if their number was not entered, there is nothing to label. */
+export const needsKeyLabels = (lock) => keyCount(lock) > 0 && !lock.keysLabelled;
+
 /** All image files that belong to an item. */
 export const imageFilesOf = (item) => [...(item?.images ?? []), item?.thumbnail].filter(Boolean);
 

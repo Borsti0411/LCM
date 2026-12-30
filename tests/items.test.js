@@ -2,7 +2,7 @@ import './setup.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-const { inventoryNumberForCopy, itemName, nextInventoryNumber, normalizeInventoryNumber, parseMastering } = await import(
+const { inventoryNumberForCopy, itemName, needsKeyLabels, nextInventoryNumber, normalizeInventoryNumber, parseMastering } = await import(
   '../js/data/items.js'
 );
 
@@ -42,4 +42,12 @@ test('an item without brand and model is named by its description', () => {
   assert.equal(itemName({ brand: 'ABUS', model: '55/40' }), 'ABUS 55/40');
   assert.equal(itemName({ description: 'Flea market find' }), 'Flea market find');
   assert.equal(itemName({}), 'Unnamed');
+});
+
+test('keys only have to be labelled if there are any', () => {
+  assert.equal(needsKeyLabels({ keyCount: 2 }), true);
+  assert.equal(needsKeyLabels({ keyCount: 2, keysLabelled: true }), false);
+  assert.equal(needsKeyLabels({ keyCount: 0 }), false);
+  assert.equal(needsKeyLabels({ keyCount: null }), false);
+  assert.equal(needsKeyLabels({}), false);
 });
