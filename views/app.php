@@ -138,7 +138,7 @@ $layoutSwitch = '<div class="segmented" role="group" aria-label="' . ht('layout'
   </section>
 
   <footer>
-    <span><?= ht('made_by') ?> <a href="<?= AUTHOR_URL ?>" target="_blank" rel="noopener"><?= h(preg_replace('~^https://~', '', AUTHOR_URL)) ?></a></span>
+    <span><?= ht('project_by') ?> <a href="<?= AUTHOR_URL ?>" target="_blank" rel="noopener"><?= h(preg_replace('~^https://~', '', AUTHOR_URL)) ?></a>, <?= ht('built_with_ai') ?></span>
     <a href="<?= SOURCE_URL ?>" target="_blank" rel="noopener"><?= h(text('version_and_source', ['version' => app_version()])) ?></a>
     <a href="<?= ISSUES_URL ?>" target="_blank" rel="noopener"><?= ht('report_issue') ?></a>
   </footer>

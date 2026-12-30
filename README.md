@@ -7,6 +7,11 @@ without accounts, cloud or tracking.
 
 *Deutsche Kurzanleitung: [LIESMICH.md](LIESMICH.md)*
 
+> [!NOTE]
+> **Built with AI.** Idea, requirements and decisions by [Borsti0411](https://github.com/Borsti0411). Code, texts and
+> drawings were written by Claude, an AI by Anthropic, following these requirements. There are automated tests, but the
+> code has not been fully reviewed by a human.
+
 ## Features
 
 - **Locks** with inventory number, brand, model, mechanism, housing, elements, mastering, condition, keys, photos,

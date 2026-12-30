@@ -1,5 +1,9 @@
 # Schlosssammlung
 
+**Mit KI erstellt.** Idee, Anforderungen und Entscheidungen stammen von [Borsti0411](https://github.com/Borsti0411).
+Den Code, die Texte und die Zeichnungen hat Claude, eine KI von Anthropic, nach diesen Vorgaben geschrieben. Es gibt
+automatische Tests, der Code wurde aber nicht vollständig von einem Menschen geprüft.
+
 Ausführliche Beschreibung auf Englisch: [README.md](README.md)
 
 ## Neu installieren
