@@ -1,0 +1,201 @@
+/* Colours, basic elements and small parts used everywhere */
+:root {
+  color-scheme: light dark;
+  /* light-dark(<light theme>, <dark theme>) */
+  --brass: light-dark(#e8b73a, #c4962b);
+  --on-brass: #1d1705;
+  --background: light-dark(#fff, #1f2326);
+  --panel: light-dark(#eef0f1, #2b3034);
+  --text: light-dark(#181b1d, #f2f3f3);
+  --muted: light-dark(#565e63, #b0b8bd);
+  --line: light-dark(#cfd4d7, #454c51);
+  --field: light-dark(#7d868c, #7f898f);
+  --danger: light-dark(#b3261e, #ff9b92);
+  --font-text: Barlow, system-ui, sans-serif;
+  --font-heading: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.5 var(--font-text);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 44px);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+input:not([type="checkbox"], [type="file"], [type="range"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--field);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 16px;
+}
+
+select {
+  text-overflow: ellipsis;
+}
+
+textarea {
+  display: block;
+  min-height: 88px;
+  resize: vertical;
+}
+
+.page-width {
+  max-width: 1272px;
+  margin: auto;
+  padding-inline: 16px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Buttons. All tap targets are at least 44px high. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--field);
+  border-radius: 8px;
+  background: var(--background);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:active {
+  opacity: 0.65;
+}
+
+.button.primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--background);
+}
+
+.button.danger {
+  color: var(--danger);
+}
+
+/* A label that looks like a button and covers a file input */
+.file-button {
+  position: relative;
+}
+
+.file-button input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-button:focus-within {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.hint {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.error {
+  display: block;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--field);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Small colour sample of a belt, the colour comes from --belt */
+.belt-dot {
+  display: inline-block;
+  width: 18px;
+  height: 9px;
+  margin-right: 6px;
+  border: 1px solid var(--field);
+  background: var(--belt);
+}
+
+.start-error {
+  padding-block: 48px;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

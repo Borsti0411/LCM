@@ -1,0 +1,369 @@
+/* To do, belts, LPU, tools and finances */
+#page-todo > h2,
+#page-belts > h2,
+#page-lpu > h2 {
+  margin: 24px 0 16px;
+  font-size: 28px;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0 12px;
+}
+
+.page-heading h2 {
+  font-size: 28px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.choices label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.choices input,
+.choices select {
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* ---------- To do ---------- */
+#todo-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#todo-steps button[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--background);
+}
+
+.task {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.task-item {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.task-item > span {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.task-item .task-name {
+  color: var(--text);
+  font: 700 19px/1.2 var(--font-heading);
+}
+
+.task-item .task-text {
+  color: var(--text);
+  font-size: 16px;
+  white-space: pre-line;
+}
+
+/* ---------- Belts ---------- */
+.belt-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 150px;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+}
+
+.belt-row b {
+  font: 700 19px/1.2 var(--font-heading);
+}
+
+.belt-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  position: relative;
+  display: block;
+  height: 22px;
+  background: var(--panel);
+}
+
+.bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--belt);
+  box-shadow: inset 0 0 0 1px var(--field);
+}
+
+.bar .bar-all {
+  background: color-mix(in srgb, var(--belt) 30%, var(--panel));
+}
+
+/* ---------- LPU changelog ---------- */
+#page-lpu > p {
+  max-width: 68ch;
+  margin: 0 0 16px;
+}
+
+#lpu-sync-status {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+.sync-entry {
+  padding: 16px 0 28px;
+  border-top: 2px solid var(--text);
+}
+
+.sync-entry h3 {
+  font-size: 22px;
+}
+
+.sync-entry h4 {
+  margin: 18px 0 4px;
+  font: 700 18px/1.2 var(--font-heading);
+}
+
+.sync-entry > p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.sync-entry ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sync-entry li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px 0;
+}
+
+.sync-entry li + li {
+  border-top: 1px solid var(--line);
+}
+
+.sync-entry li > :nth-child(2) {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.sync-entry a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sync-entry a b {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--field);
+  text-underline-offset: 3px;
+}
+
+.sync-entry small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Tools ---------- */
+#tool-list h3 {
+  margin: 28px 0 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--text);
+  font-size: 22px;
+}
+
+#tool-list h3 small {
+  color: var(--muted);
+  font: 500 16px var(--font-text);
+}
+
+/* ---------- Finances ---------- */
+.key-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+  padding: 16px 0;
+  border-block: 2px solid var(--text);
+}
+
+.key-figures dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.key-figures dd {
+  font: 700 clamp(22px, 4.6vw, 38px)/1.15 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+
+#finances-report > p {
+  max-width: 68ch;
+  margin: 0 0 8px;
+}
+
+#finances-report h3 {
+  margin: 28px 0 8px;
+  font-size: 22px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+#finances-report table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+#finances-report th,
+#finances-report td {
+  padding: 10px 0 10px 12px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+#finances-report :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+#finances-report thead th {
+  border: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.transaction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+}
+
+.transaction b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.transaction span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.transaction .amount {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.transaction .result {
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  /* The steps scroll sideways instead of filling the screen */
+  #todo-steps {
+    flex-wrap: nowrap;
+    margin-inline: -16px;
+    padding: 4px 16px;
+    overflow-x: auto;
+  }
+
+  #todo-steps button {
+    flex: none;
+  }
+
+  .belt-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px 16px;
+  }
+
+  .bar {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+
+  .key-figures {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .key-figures div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .key-figures dt {
+    font-size: 16px;
+  }
+
+  .key-figures dd {
+    font-size: 24px;
+  }
+
+  #finances-report table {
+    font-size: 15px;
+  }
+
+  #finances-report th,
+  #finances-report td {
+    padding-left: 8px;
+  }
+}

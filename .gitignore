@@ -1,0 +1,24 @@
+# The collection itself: locks, prices and photos never belong in the repository
+/data/*
+!/data/.keep
+/daten/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Backups and exports from the app
+/*.zip
+/*.csv
+
+# Only needed for development
+/node_modules/
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~

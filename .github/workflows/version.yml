@@ -1,0 +1,34 @@
+# Runs the tests after every push to main and then counts the version up.
+
+name: Version
+
+on:
+  push:
+    branches: [main]
+    # Changes to descriptions are not a new version
+    paths-ignore: ['**.md', 'docs/**', '.gitignore']
+
+permissions:
+  contents: write
+
+# Two pushes in a row must not get the same number
+concurrency: version
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0 # Includes the tags of earlier versions
+
+      - name: Test
+        run: npm test
+
+      - name: Count up
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash tools/set-version.sh
+          git push --atomic origin main --tags
