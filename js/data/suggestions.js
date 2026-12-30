@@ -68,7 +68,11 @@ export function suggestModels(typedBrand, typedModel, ownLocks, lpuLocks) {
     const modelText = isKnownBrand ? lock.model : `${lock.brand} ${lock.model}`;
     found.push({
       text: isWholeBrand ? t('brand_without_model', { brand: lock.brand }) : modelText,
-      details: joinParts([lock.version, beltText(lock.belt)]),
+      details: joinParts([
+        lock.version,
+        beltText(lock.belt),
+        lock.otherNames?.length && t('same_entry_as', { names: lock.otherNames.join(', ') }),
+      ]),
       isOwn: false,
       brand: lock.brand,
       model: isAlwaysOffered ? typedModel.trim() : lock.model,

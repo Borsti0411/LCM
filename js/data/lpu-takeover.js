@@ -8,7 +8,7 @@
 import { lower } from '../core/dom.js';
 import { t, valueText } from '../core/i18n.js';
 import { beltText } from './items.js';
-import { lpuUrl } from './lpu.js';
+import { findLpuEntry, isLpuUrl, lpuUrl } from './lpu.js';
 
 const isFree = (field, value) => value === '' || (field === 'belt' && value === 'none');
 
@@ -19,6 +19,21 @@ export function withoutTakeover(current, filledIn = {}) {
     if (values[field] === value) values[field] = field === 'belt' ? 'none' : '';
   }
   return values;
+}
+
+/**
+ * What a saved lock has from the LPU entry it is linked to. If another entry is chosen,
+ * these values have to be replaced as well, although they were filled in long ago.
+ */
+export function filledInByLink(current) {
+  if (!isLpuUrl(current.lpuUrl)) return {};
+  const filledIn = { lpuUrl: current.lpuUrl };
+  const linked = findLpuEntry(current);
+  if (!linked) return filledIn;
+  if (current.belt === linked.belt) filledIn.belt = current.belt;
+  if (current.danPoints === String(linked.danPoints)) filledIn.danPoints = current.danPoints;
+  if (current.mechanism === linked.mechanism) filledIn.mechanism = current.mechanism;
+  return filledIn;
 }
 
 /**

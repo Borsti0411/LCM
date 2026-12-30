@@ -8,7 +8,7 @@
 import { byId, esc, joinParts } from '../core/dom.js';
 import { t } from '../core/i18n.js';
 import { store } from '../core/store.js';
-import { isStillNamedLike, takeOver, withoutTakeover } from '../data/lpu-takeover.js';
+import { filledInByLink, isStillNamedLike, takeOver, withoutTakeover } from '../data/lpu-takeover.js';
 import { lpu } from '../data/lpu.js';
 import { suggestBrands, suggestModels } from '../data/suggestions.js';
 import { beltDot } from '../ui/drawings.js';
@@ -109,7 +109,9 @@ function choose(option) {
 }
 
 function applyLpuLock(lock) {
-  const { values, filledIn, takenTexts, keptTexts } = takeOver(readTakeoverFields(), takeover?.filledIn, lock);
+  const current = readTakeoverFields();
+  const previous = { ...filledInByLink(current), ...takeover?.filledIn };
+  const { values, filledIn, takenTexts, keptTexts } = takeOver(current, previous, lock);
   writeTakeoverFields(values);
   takeover = { lock, filledIn };
   byId('lpu-note').textContent = joinParts(
