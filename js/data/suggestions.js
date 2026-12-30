@@ -7,7 +7,7 @@ import { beltText, itemName } from './items.js';
 
 /**
  * @typedef {{text: string, details: string, isOwn: boolean, brand: string, model?: string,
- *            lpuLock?: import('./lpu.js').LpuLock}} Suggestion
+ *            lpuLock?: import('./lpu.js').LpuLock, isWholeBrand?: boolean}} Suggestion
  */
 
 /** @returns {Suggestion[]} */
@@ -28,7 +28,12 @@ export function suggestBrands(typedBrand, ownLocks, lpuLocks) {
   );
 }
 
-/** @returns {Suggestion[]} */
+/**
+ * Some LPU entries only name a brand, for example "Citadel". They are always offered for
+ * this brand, after the exact models, and leave the typed model as it is.
+ *
+ * @returns {Suggestion[]}
+ */
 export function suggestModels(typedBrand, typedModel, ownLocks, lpuLocks) {
   const brand = lower(typedBrand);
   const words = searchWords(typedModel);
@@ -57,14 +62,18 @@ export function suggestModels(typedBrand, typedModel, ownLocks, lpuLocks) {
     });
   }
   for (const lock of lpuLocks) {
-    if (!lock.model || !fitsBrand(lock) || !fitsWords(lock, `${lock.model} ${lock.version}`)) continue;
+    const isWholeBrand = !lock.model;
+    const isAlwaysOffered = isWholeBrand && isKnownBrand;
+    if (!fitsBrand(lock) || !(isAlwaysOffered || fitsWords(lock, `${lock.model} ${lock.version}`))) continue;
+    const modelText = isKnownBrand ? lock.model : `${lock.brand} ${lock.model}`;
     found.push({
-      text: isKnownBrand ? lock.model : `${lock.brand} ${lock.model}`,
+      text: isWholeBrand ? t('brand_without_model', { brand: lock.brand }) : modelText,
       details: joinParts([lock.version, beltText(lock.belt)]),
       isOwn: false,
       brand: lock.brand,
-      model: lock.model,
+      model: isAlwaysOffered ? typedModel.trim() : lock.model,
       lpuLock: lock,
+      isWholeBrand,
     });
   }
 
@@ -72,6 +81,7 @@ export function suggestModels(typedBrand, typedModel, ownLocks, lpuLocks) {
   return found.sort(
     (a, b) =>
       b.isOwn - a.isOwn ||
+      Boolean(a.isWholeBrand) - Boolean(b.isWholeBrand) ||
       startsWithTyped(b) - startsWithTyped(a) ||
       compareText(a.text, b.text) ||
       compareText(a.details, b.details),

@@ -43,3 +43,18 @@ test('own entries are suggested first', () => {
   assert.deepEqual(suggestModels('', '3ks evva', own, [blue, red]).map(({ text }) => text), ['Evva 3KS']);
   assert.deepEqual(suggestModels('Evva', 'old', own, [blue, red]).map(({ text }) => text), ['3KS']);
 });
+
+test('LPU entries that only name a brand are offered for every model of it', () => {
+  const general = { ...blue, id: 'cccccccc', brand: 'Citadel', model: '', version: 'padlock' };
+  const exact = { ...red, brand: 'Citadel', model: 'N', version: '' };
+  const models = (brand, model) => suggestModels(brand, model, [], [general, exact]);
+
+  const [option] = models('Citadel', 'CB 40');
+  assert.equal(option.text, 'Citadel, no model given');
+  assert.equal(option.model, 'CB 40'); // What was typed stays
+  assert.equal(isStillNamedLike(option.lpuLock, 'Citadel', 'CB 40'), true);
+
+  assert.deepEqual(models('Citadel', '').map(({ text }) => text), ['N', 'Citadel, no model given']);
+  assert.equal(models('', 'citadel padlock')[0].model, ''); // The typed text was the brand
+  assert.deepEqual(models('ABUS', 'x'), []);
+});

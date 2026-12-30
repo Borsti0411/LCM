@@ -34,6 +34,7 @@
   "brand": "Marke",
   "brand_and_model": "Marke und Modell",
   "brand_model_number": "Marke, Modell, Nummer …",
+  "brand_without_model": "{brand}, ohne Modellangabe",
   "built_with_ai": "mit KI erstellt",
   "by_year": "Nach Jahr",
   "cancel": "Abbrechen",

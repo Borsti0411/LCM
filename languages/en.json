@@ -34,6 +34,7 @@
   "brand": "Brand",
   "brand_and_model": "Brand and model",
   "brand_model_number": "Brand, model, number …",
+  "brand_without_model": "{brand}, no model given",
   "built_with_ai": "built with AI",
   "by_year": "By year",
   "cancel": "Cancel",
